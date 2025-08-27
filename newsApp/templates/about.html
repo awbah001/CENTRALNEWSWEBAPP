@@ -1,0 +1,91 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block title %}About Us - Central University News{% endblock %}
+{% block content %}
+<div class="card shadow-sm rounded-4 p-4 bg-white mb-4">
+    <h2 class="fw-bold mb-3">About Us</h2>
+    <p>Welcome to <strong>Central University News</strong>! We are dedicated to bringing you the latest news, stories, and updates from Central University and beyond. Our mission is to inform, inspire, and connect our university community through high-quality journalism and engaging content.</p>
+    <hr>
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h4 class="fw-bold">Our Mission</h4>
+            <p>To deliver accurate, timely, and relevant news that empowers our university community and fosters informed dialogue.</p>
+        </div>
+        <div class="col-md-6">
+            <h4 class="fw-bold">Our Vision</h4>
+            <p>To be the most trusted and influential source of news and information for Central University and its stakeholders.</p>
+        </div>
+    </div>
+    <hr>
+    <h4 class="fw-bold mb-3">Meet Our Editorial Team</h4>
+    <div class="row g-4 mb-4">
+        <div class="col-6 col-md-3 text-center">
+            <img src="{% static 'img/bg-img/supreso.png' %}" class="rounded-circle mb-2" alt="Editor Photo">
+            <h6 class="fw-bold mb-0">Timothy Lebbie</h6>
+            <small class="text-muted">Editor-in-Chief</small>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+            <img src="https://via.placeholder.com/100" class="rounded-circle mb-2" alt="Editor Photo">
+            <h6 class="fw-bold mb-0">Ibrahim A. Bah</h6>
+            <small class="text-muted">Senior Reporter</small>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+            <img src="https://via.placeholder.com/100" class="rounded-circle mb-2" alt="Editor Photo">
+            <h6 class="fw-bold mb-0">Isha Sahid Kamara</h6>
+            <small class="text-muted">Campus Correspondent</small>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+            <img src="https://via.placeholder.com/100" class="rounded-circle mb-2" alt="Editor Photo">
+            <h6 class="fw-bold mb-0">Alpha A Beavogie</h6>
+            <small class="text-muted">Multimedia Editor</small>
+        </div>
+    </div>
+    <hr>
+    <h4 class="fw-bold mb-3">About Central University</h4>
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <p>Central University is a leading institution of higher learning, renowned for its commitment to academic excellence, research, and community engagement. Located in the heart of the city, the university offers a vibrant campus life, diverse programs, and a supportive environment for students from all backgrounds.</p>
+            <ul>
+                <li>Founded: 1965</li>
+                <li>Students: 15,000+</li>
+                <li>Faculties: Science, Arts, Business, Engineering, and more</li>
+                <li>Campus: Urban, with modern facilities and green spaces</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <div class="row g-2">
+                <div class="col-6">
+                    <img src="{% static 'img/bg-img/img8.jpg' %}" class="img-fluid rounded mb-2" alt="University 1">
+                </div>
+                <div class="col-6">
+                    <img src="{% static 'img/bg-img/img3.png' %}" class="img-fluid rounded mb-2" alt="University 2">
+                </div>
+                <div class="col-12">
+                    <img src="{% static 'img/bg-img/img17.jpeg' %}" class="img-fluid rounded" alt="University 3">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-4">
+        <h5 class="fw-bold mb-2">Our Location</h5>
+        <div class="ratio ratio-16x9 rounded shadow-sm">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.3105391278727!2d-12.243271700000001!3d8.4691531!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf04255787ca597d%3A0x5535ef82e49e5560!2sCentral%20University%20Sierra%20Leone!5e0!3m2!1sen!2ssl!4v1753046861473!5m2!1sen!2ssl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <h4 class="fw-bold">Contact Us</h4>
+            <p>Email: <a href="mailto:news@centraluniversity.edu">news@centraluniversity.edu</a></p>
+            <p>Phone: (+232) 75071352</p>
+        </div>
+        <div class="col-md-6">
+            <h4 class="fw-bold">Follow Us</h4>
+            <a href="https://www.facebook.com/groups/3369640369917995" class="me-2"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="#" class="me-2"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="#" class="me-2"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+        </div>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,259 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Contact Us - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <!-- Contact Form -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-envelope me-2"></i>Get in Touch
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted mb-4">
+                        Have a question, suggestion, or want to contribute? We'd love to hear from you. 
+                        Fill out the form below and we'll get back to you as soon as possible.
+                    </p>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.name.id_for_label }}" class="form-label">Full Name *</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.name.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.email.id_for_label }}" class="form-label">Email Address *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.email.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.subject.id_for_label }}" class="form-label">Subject *</label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.subject.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="{{ form.message.id_for_label }}" class="form-label">Message *</label>
+                            {{ form.message }}
+                            {% if form.message.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.message.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="col-lg-4">
+            <!-- Contact Details -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Contact Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if site_settings.contact_email %}
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Email</h6>
+                                <a href="mailto:{{ site_settings.contact_email }}" class="text-decoration-none">
+                                    {{ site_settings.contact_email }}
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    {% if site_settings.contact_phone %}
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success text-white rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Phone</h6>
+                                <a href="tel:{{ site_settings.contact_phone }}" class="text-decoration-none">
+                                    {{ site_settings.contact_phone }}
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    {% if site_settings.contact_address %}
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-warning text-white rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Address</h6>
+                                <p class="mb-0 text-muted">{{ site_settings.contact_address }}</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            {% if site_settings.social_facebook or site_settings.social_twitter or site_settings.social_instagram or site_settings.social_youtube %}
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-share-alt me-2"></i>Follow Us
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-around">
+                            {% if site_settings.social_facebook %}
+                                <a href="{{ site_settings.social_facebook }}" target="_blank" class="text-decoration-none">
+                                    <div class="bg-primary text-white rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fab fa-facebook-f fa-lg"></i>
+                                    </div>
+                                </a>
+                            {% endif %}
+                            
+                            {% if site_settings.social_twitter %}
+                                <a href="{{ site_settings.social_twitter }}" target="_blank" class="text-decoration-none">
+                                    <div class="bg-info text-white rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fab fa-twitter fa-lg"></i>
+                                    </div>
+                                </a>
+                            {% endif %}
+                            
+                            {% if site_settings.social_instagram %}
+                                <a href="{{ site_settings.social_instagram }}" target="_blank" class="text-decoration-none">
+                                    <div class="bg-danger text-white rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fab fa-instagram fa-lg"></i>
+                                    </div>
+                                </a>
+                            {% endif %}
+                            
+                            {% if site_settings.social_youtube %}
+                                <a href="{{ site_settings.social_youtube }}" target="_blank" class="text-decoration-none">
+                                    <div class="bg-danger text-white rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fab fa-youtube fa-lg"></i>
+                                    </div>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Quick Links -->
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-link me-2"></i>Quick Links
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'home-page' %}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-home me-2"></i>Home
+                        </a>
+                        <a href="{% url 'search-posts' %}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-search me-2"></i>Search Articles
+                        </a>
+                        {% for category in categories|slice:":3" %}
+                            {% if category.slug %}
+                                <a href="{% url 'category-posts' category.slug %}" class="list-group-item list-group-item-action">
+                                    <i class="fas fa-folder me-2"></i>{{ category.name }}
+                                </a>
+                            {% else %}
+                                <span class="list-group-item">
+                                    <i class="fas fa-folder me-2"></i>{{ category.name }}
+                                </span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h3 class="mb-0">
+                        <i class="fas fa-question-circle me-2"></i>Frequently Asked Questions
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <h5 class="text-primary">How can I contribute an article?</h5>
+                                <p class="text-muted">
+                                    To contribute an article, you need to register for an account and then use the "New Post" feature. 
+                                    All submissions are reviewed before publication.
+                                </p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5 class="text-primary">How do I subscribe to the newsletter?</h5>
+                                <p class="text-muted">
+                                    You can subscribe to our newsletter by entering your email address in the subscription form 
+                                    located in the footer of our website.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <h5 class="text-primary">Can I comment on articles?</h5>
+                                <p class="text-muted">
+                                    Yes, you can comment on articles. Comments are moderated and may take some time to appear 
+                                    on the site after approval.
+                                </p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5 class="text-primary">How do I report an issue?</h5>
+                                <p class="text-muted">
+                                    If you encounter any issues with the website or have concerns about content, 
+                                    please use the contact form above to reach out to us.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

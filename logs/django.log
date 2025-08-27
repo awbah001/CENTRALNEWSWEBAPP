@@ -1,0 +1,1335 @@
+INFO 2025-07-15 03:03:51,338 autoreload 17992 14844 Watching for file changes with StatReloader
+ERROR 2025-07-15 03:04:04,030 log 17992 18024 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\sqlite3\base.py", line 477, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: newsApp_sitesettings
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 36, in home
+    context = context_data()
+              ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 30, in context_data
+    'site_settings': models.SiteSettings.get_settings(),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\models.py", line 198, in get_settings
+    settings, created = cls.objects.get_or_create(pk=1)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\manager.py", line 85, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\query.py", line 657, in get_or_create
+    return self.get(**kwargs), False
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\query.py", line 492, in get
+    num = len(clone)
+          ^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\query.py", line 302, in __len__
+    self._fetch_all()
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\query.py", line 1507, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\query.py", line 57, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\sql\compiler.py", line 1361, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\utils.py", line 103, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\backends\sqlite3\base.py", line 477, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: newsApp_sitesettings
+WARNING 2025-07-15 03:04:04,859 log 17992 18024 Not Found: /favicon.ico
+INFO 2025-07-15 03:30:30,658 autoreload 13412 22720 Watching for file changes with StatReloader
+ERROR 2025-07-15 03:30:39,256 log 13412 23240 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 875, in _resolve_lookup
+    current = current[bit]
+              ~~~~~~~^^^^^
+TypeError: 'ImageFieldFile' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1059, in render
+    output = self.filter_expression.resolve(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 712, in resolve
+    obj = self.var.resolve(context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 842, in resolve
+    value = self._resolve_lookup(context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 885, in _resolve_lookup
+    current = getattr(current, bit)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\fields\files.py", line 65, in url
+    self._require_file()
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\db\models\fields\files.py", line 40, in _require_file
+    raise ValueError(
+ValueError: The 'site_logo' attribute has no file associated with it.
+ERROR 2025-07-15 03:34:04,765 log 13412 23240 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 238, in render
+    nodelist.append(node.render_annotated(context))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1059, in render
+    output = self.filter_expression.resolve(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 712, in resolve
+    obj = self.var.resolve(context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 842, in resolve
+    value = self._resolve_lookup(context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 909, in _resolve_lookup
+    current = current()
+              ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\models.py", line 36, in get_absolute_url
+    return reverse('category-posts', kwargs={'slug': self.slug})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 802, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'category-posts' with keyword arguments '{'slug': ''}' not found. 1 pattern(s) tried: ['category/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+INFO 2025-07-16 13:16:13,592 autoreload 11772 9528 Watching for file changes with StatReloader
+ERROR 2025-07-16 13:16:22,711 log 11772 24040 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 238, in render
+    nodelist.append(node.render_annotated(context))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1059, in render
+    output = self.filter_expression.resolve(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 712, in resolve
+    obj = self.var.resolve(context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 842, in resolve
+    value = self._resolve_lookup(context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 909, in _resolve_lookup
+    current = current()
+              ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\models.py", line 36, in get_absolute_url
+    return reverse('category-posts', kwargs={'slug': self.slug})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 802, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'category-posts' with keyword arguments '{'slug': ''}' not found. 1 pattern(s) tried: ['category/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+WARNING 2025-07-16 13:16:24,207 log 11772 24040 Not Found: /favicon.ico
+ERROR 2025-07-16 13:22:18,930 log 11772 17944 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 322, in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 472, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 802, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'view-post' with arguments '(14,)' not found. 1 pattern(s) tried: ['post/(?P<pk>[0-9]+)/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+ERROR 2025-07-16 13:30:17,626 log 11772 18352 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 322, in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 472, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 802, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'view-post' with arguments '(14,)' not found. 1 pattern(s) tried: ['post/(?P<pk>[0-9]+)/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+ERROR 2025-07-16 13:30:23,550 log 11772 18352 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 322, in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 472, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 802, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'view-post' with arguments '(14,)' not found. 1 pattern(s) tried: ['post/(?P<pk>[0-9]+)/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+ERROR 2025-07-16 13:35:32,226 log 11772 24464 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 322, in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 472, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 802, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'view-post' with arguments '(14,)' not found. 1 pattern(s) tried: ['post/(?P<pk>[0-9]+)/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+INFO 2025-07-16 13:42:16,324 autoreload 11512 2500 Watching for file changes with StatReloader
+ERROR 2025-07-16 13:42:28,011 log 11512 23564 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 52, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 62, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 111, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 322, in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 958, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 472, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 802, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'view-post' with arguments '(14,)' not found. 1 pattern(s) tried: ['post/(?P<pk>[0-9]+)/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+WARNING 2025-07-16 13:42:29,437 log 11512 23564 Not Found: /favicon.ico
+INFO 2025-07-17 14:48:26,504 autoreload 11512 2500 C:\Users\PC\Desktop\central_news\newsApp\models.py changed, reloading.
+INFO 2025-07-17 14:48:29,003 autoreload 26296 284 Watching for file changes with StatReloader
+INFO 2025-07-17 14:52:27,183 autoreload 26416 18776 Watching for file changes with StatReloader
+INFO 2025-07-17 15:01:49,984 autoreload 26416 18776 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-17 15:01:51,097 autoreload 22592 8144 Watching for file changes with StatReloader
+INFO 2025-07-19 00:36:26,603 autoreload 10436 13488 Watching for file changes with StatReloader
+WARNING 2025-07-19 00:36:58,262 log 10436 24440 Not Found: /favicon.ico
+ERROR 2025-07-19 00:44:25,583 log 10436 17632 Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 505, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'endblock'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 97, in login_user
+    return render(request, 'login.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 34, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 176, in get_template
+    template, origin = self.find_template(template_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 158, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 200, in compile_nodelist
+    return parser.parse()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 513, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 507, in parse
+    self.invalid_block_tag(token, command, parse_until)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 568, in invalid_block_tag
+    raise self.error(
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 241: 'endblock'. Did you forget to register or load this tag?
+ERROR 2025-07-19 00:44:32,026 log 10436 7456 Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 505, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'endblock'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 97, in login_user
+    return render(request, 'login.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 34, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 176, in get_template
+    template, origin = self.find_template(template_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 158, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 200, in compile_nodelist
+    return parser.parse()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 513, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 507, in parse
+    self.invalid_block_tag(token, command, parse_until)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 568, in invalid_block_tag
+    raise self.error(
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 241: 'endblock'. Did you forget to register or load this tag?
+INFO 2025-07-19 01:15:33,499 autoreload 10436 13488 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:15:36,750 autoreload 5300 4404 Watching for file changes with StatReloader
+INFO 2025-07-19 01:17:50,818 autoreload 5300 4404 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:17:52,950 autoreload 26412 15832 Watching for file changes with StatReloader
+INFO 2025-07-19 01:34:19,940 autoreload 26412 15832 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:34:26,940 autoreload 18860 20424 Watching for file changes with StatReloader
+INFO 2025-07-19 01:34:35,936 autoreload 18860 20424 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:34:37,375 autoreload 3696 9160 Watching for file changes with StatReloader
+INFO 2025-07-19 01:50:12,882 autoreload 3696 9160 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:50:14,269 autoreload 21256 8572 Watching for file changes with StatReloader
+INFO 2025-07-19 01:50:22,468 autoreload 21256 8572 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:50:23,624 autoreload 19968 25724 Watching for file changes with StatReloader
+INFO 2025-07-19 01:50:30,716 autoreload 19968 25724 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:50:33,659 autoreload 26560 23332 Watching for file changes with StatReloader
+INFO 2025-07-19 01:56:50,863 autoreload 26560 23332 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 01:56:52,122 autoreload 19556 9084 Watching for file changes with StatReloader
+INFO 2025-07-19 02:03:07,573 autoreload 19556 9084 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 02:03:08,653 autoreload 23780 22952 Watching for file changes with StatReloader
+INFO 2025-07-19 02:03:18,191 autoreload 23780 22952 C:\Users\PC\Desktop\central_news\newsApp\urls.py changed, reloading.
+INFO 2025-07-19 02:03:20,333 autoreload 17380 7316 Watching for file changes with StatReloader
+INFO 2025-07-19 02:07:46,702 autoreload 17380 7316 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 02:07:48,674 autoreload 22460 11124 Watching for file changes with StatReloader
+INFO 2025-07-19 02:14:10,146 autoreload 22460 11124 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 02:14:13,506 autoreload 14572 3236 Watching for file changes with StatReloader
+INFO 2025-07-19 22:16:23,483 autoreload 9232 14916 Watching for file changes with StatReloader
+INFO 2025-07-19 22:16:53,995 autoreload 9232 14916 C:\Users\PC\Desktop\central_news\django_news\settings.py changed, reloading.
+INFO 2025-07-19 22:16:56,067 autoreload 4464 5196 Watching for file changes with StatReloader
+INFO 2025-07-19 22:18:01,607 autoreload 20468 5456 Watching for file changes with StatReloader
+INFO 2025-07-19 22:18:33,702 autoreload 20468 5456 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-19 22:18:41,324 autoreload 19556 22580 Watching for file changes with StatReloader
+INFO 2025-07-19 22:21:17,211 autoreload 6660 1316 Watching for file changes with StatReloader
+WARNING 2025-07-19 22:21:33,107 log 6660 14356 Not Found: /favicon.ico
+ERROR 2025-07-19 22:26:14,091 log 6660 19112 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 59, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\test\utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'category-posts' with arguments '('',)' not found. 1 pattern(s) tried: ['category/(?P<slug>[-a-zA-Z0-9_]+)/\\Z']
+INFO 2025-07-19 22:35:23,109 autoreload 6660 1316 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 22:35:26,322 autoreload 7440 23536 Watching for file changes with StatReloader
+ERROR 2025-07-19 22:37:49,185 log 7440 22452 Internal Server Error: /search/
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 73, in search_posts
+    posts = posts.search(q)
+            ^^^^^^^^^^^^
+AttributeError: 'QuerySet' object has no attribute 'search'
+INFO 2025-07-19 22:39:00,951 autoreload 7440 23536 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 22:39:10,521 autoreload 23032 15844 Watching for file changes with StatReloader
+INFO 2025-07-19 22:39:13,904 autoreload 23032 15844 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 22:39:21,995 autoreload 13664 22332 Watching for file changes with StatReloader
+WARNING 2025-07-19 22:41:59,452 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:00,753 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:14,814 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:16,739 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:36,068 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:37,319 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:45,571 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:46,436 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:52,733 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:42:53,613 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:43:02,286 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+WARNING 2025-07-19 22:43:03,403 log 13664 6260 Forbidden (CSRF token from POST incorrect.): /login/
+INFO 2025-07-19 22:55:37,634 autoreload 13664 22332 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 22:55:49,989 autoreload 3500 3752 Watching for file changes with StatReloader
+INFO 2025-07-19 22:57:03,287 autoreload 3500 3752 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 22:57:07,280 autoreload 18260 8856 Watching for file changes with StatReloader
+INFO 2025-07-19 22:57:09,955 autoreload 18260 8856 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 22:57:12,073 autoreload 21356 23360 Watching for file changes with StatReloader
+INFO 2025-07-19 23:11:25,404 autoreload 21356 23360 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-19 23:11:28,146 autoreload 13404 16760 Watching for file changes with StatReloader
+INFO 2025-07-19 23:13:12,115 autoreload 13404 16760 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-19 23:13:21,729 autoreload 10012 14224 Watching for file changes with StatReloader
+INFO 2025-07-19 23:13:28,341 autoreload 10012 14224 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-19 23:13:30,512 autoreload 19108 16140 Watching for file changes with StatReloader
+INFO 2025-07-19 23:13:41,700 autoreload 19108 16140 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-19 23:13:47,370 autoreload 9720 23404 Watching for file changes with StatReloader
+INFO 2025-07-19 23:17:49,007 autoreload 9720 23404 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 23:17:53,494 autoreload 20896 10712 Watching for file changes with StatReloader
+INFO 2025-07-19 23:18:04,490 autoreload 20896 10712 C:\Users\PC\Desktop\central_news\newsApp\urls.py changed, reloading.
+INFO 2025-07-19 23:18:07,078 autoreload 19256 18340 Watching for file changes with StatReloader
+INFO 2025-07-19 23:18:40,295 autoreload 19256 18340 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 23:18:51,857 autoreload 17308 21596 Watching for file changes with StatReloader
+WARNING 2025-07-19 23:42:37,287 log 17308 20284 Not Found: /admin/make-editor/3/
+INFO 2025-07-19 23:47:24,146 autoreload 21732 9648 Watching for file changes with StatReloader
+WARNING 2025-07-19 23:48:51,431 log 21732 7484 Not Found: /admin/make-editor/4/
+INFO 2025-07-19 23:51:45,096 autoreload 21732 9648 C:\Users\PC\Desktop\central_news\newsApp\models.py changed, reloading.
+INFO 2025-07-19 23:51:47,009 autoreload 18976 22804 Watching for file changes with StatReloader
+INFO 2025-07-19 23:52:06,561 autoreload 18976 22804 C:\Users\PC\Desktop\central_news\newsApp\forms.py changed, reloading.
+INFO 2025-07-19 23:52:08,564 autoreload 10492 22984 Watching for file changes with StatReloader
+INFO 2025-07-19 23:52:18,217 autoreload 10492 22984 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 23:52:21,489 autoreload 21188 17348 Watching for file changes with StatReloader
+INFO 2025-07-19 23:52:24,342 autoreload 21188 17348 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 23:52:26,364 autoreload 7588 12304 Watching for file changes with StatReloader
+INFO 2025-07-19 23:52:29,207 autoreload 7588 12304 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-19 23:52:31,259 autoreload 20088 10860 Watching for file changes with StatReloader
+INFO 2025-07-19 23:55:21,912 autoreload 20088 10860 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-19 23:55:23,706 autoreload 3780 3600 Watching for file changes with StatReloader
+INFO 2025-07-19 23:56:29,133 autoreload 3780 3600 C:\Users\PC\Desktop\central_news\newsApp\models.py changed, reloading.
+INFO 2025-07-19 23:56:44,376 autoreload 10800 20540 Watching for file changes with StatReloader
+ERROR 2025-07-20 00:00:39,713 log 10800 16768 Internal Server Error: /profile/
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 510, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'static'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 230, in profile
+    return render(request,'profile.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 976, in do_if
+    nodelist = parser.parse(("endif",))
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 512, in parse
+    self.invalid_block_tag(token, command, parse_until)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 567, in invalid_block_tag
+    raise self.error(
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 15: 'static', expected 'endif'. Did you forget to register or load this tag?
+WARNING 2025-07-20 00:27:50,330 log 10800 21684 Not Found: /admin/add-editor/
+INFO 2025-07-20 20:44:16,493 autoreload 19044 16608 Watching for file changes with StatReloader
+WARNING 2025-07-20 20:46:05,933 log 19044 16056 Not Found: /favicon.ico
+INFO 2025-07-20 20:59:28,163 autoreload 19044 16608 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-20 20:59:30,569 autoreload 8424 20008 Watching for file changes with StatReloader
+INFO 2025-07-20 20:59:42,053 autoreload 8424 20008 C:\Users\PC\Desktop\central_news\newsApp\urls.py changed, reloading.
+INFO 2025-07-20 20:59:48,813 autoreload 9972 20516 Watching for file changes with StatReloader
+ERROR 2025-07-20 21:28:58,421 log 9972 2536 Internal Server Error: /about/
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 510, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'static'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 769, in about_us
+    return render(request, 'about.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 512, in parse
+    self.invalid_block_tag(token, command, parse_until)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 567, in invalid_block_tag
+    raise self.error(
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 57: 'static', expected 'endblock'. Did you forget to register or load this tag?
+ERROR 2025-07-20 21:31:54,628 log 9972 2536 Internal Server Error: /about/
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 769, in about_us
+    return render(request, 'about.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 519, in parse
+    self.extend_nodelist(nodelist, compiled_result, token)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 540, in extend_nodelist
+    raise self.error(
+django.template.exceptions.TemplateSyntaxError: {% extends 'layouts/base.html' %} must be the first tag in 'about.html'.
+INFO 2025-07-20 21:43:19,966 autoreload 9972 20516 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-20 21:43:21,909 autoreload 21576 15544 Watching for file changes with StatReloader
+WARNING 2025-07-20 21:46:26,849 log 21576 8808 Not Found: /admin/make-editor/3/
+WARNING 2025-07-20 21:49:01,123 log 21576 8808 Not Found: /admin/make-editor/3/
+INFO 2025-07-20 21:51:26,210 autoreload 21576 15544 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-20 21:51:31,336 autoreload 18228 18176 Watching for file changes with StatReloader
+WARNING 2025-07-20 21:52:23,731 log 18228 16684 Not Found: /admin/make-editor/3/
+WARNING 2025-07-20 21:52:25,512 log 18228 16684 Not Found: /admin/make-editor/3/
+WARNING 2025-07-20 21:52:37,383 log 18228 16684 Not Found: /admin/make-editor/3/
+INFO 2025-07-20 21:52:53,540 autoreload 18228 18176 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-20 21:52:55,174 autoreload 13804 18300 Watching for file changes with StatReloader
+WARNING 2025-07-20 22:59:05,833 log 13804 11716 Not Found: /admin/make-editor/3/
+WARNING 2025-07-20 23:10:16,654 log 13804 17312 Not Found: /admin/add-editor/
+WARNING 2025-07-20 23:16:04,883 log 13804 16032 Not Found: /admin/make-editor/3/
+WARNING 2025-07-20 23:16:24,505 log 13804 16032 Not Found: /admin/toggle-user/3/
+WARNING 2025-07-20 23:20:28,343 log 13804 16032 Not Found: /admin/make-editor/3/
+INFO 2025-07-20 23:21:28,827 autoreload 13804 18300 C:\Users\PC\Desktop\central_news\newsApp\urls.py changed, reloading.
+INFO 2025-07-20 23:21:33,529 autoreload 23096 15212 Watching for file changes with StatReloader
+INFO 2025-07-20 23:54:33,486 autoreload 23096 15212 C:\Users\PC\Desktop\central_news\newsApp\models.py changed, reloading.
+INFO 2025-07-20 23:54:40,077 autoreload 13416 6484 Watching for file changes with StatReloader
+INFO 2025-07-20 23:54:54,435 autoreload 13416 6484 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-20 23:54:56,995 autoreload 2600 22812 Watching for file changes with StatReloader
+INFO 2025-07-20 23:55:09,860 autoreload 2600 22812 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-20 23:55:12,331 autoreload 15836 18724 Watching for file changes with StatReloader
+INFO 2025-07-20 23:55:22,280 autoreload 15836 18724 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-20 23:55:26,470 autoreload 9912 15560 Watching for file changes with StatReloader
+INFO 2025-07-21 00:00:56,287 autoreload 9912 15560 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-21 00:01:00,611 autoreload 18324 17336 Watching for file changes with StatReloader
+INFO 2025-07-21 00:16:22,207 autoreload 18324 17336 C:\Users\PC\Desktop\central_news\newsApp\models.py changed, reloading.
+INFO 2025-07-21 00:16:25,642 autoreload 19636 2644 Watching for file changes with StatReloader
+INFO 2025-07-21 00:16:52,376 autoreload 19636 2644 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-21 00:16:53,578 autoreload 13888 15448 Watching for file changes with StatReloader
+INFO 2025-07-21 00:17:19,026 autoreload 13888 15448 C:\Users\PC\Desktop\central_news\newsApp\admin.py changed, reloading.
+INFO 2025-07-21 00:17:21,869 autoreload 23444 23316 Watching for file changes with StatReloader
+INFO 2025-07-21 00:20:35,285 autoreload 23444 23316 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-21 00:20:37,806 autoreload 17400 14284 Watching for file changes with StatReloader
+INFO 2025-07-21 00:21:23,297 autoreload 17400 14284 C:\Users\PC\Desktop\central_news\newsApp\urls.py changed, reloading.
+INFO 2025-07-21 00:21:24,770 autoreload 21264 4680 Watching for file changes with StatReloader
+INFO 2025-07-21 00:21:31,452 autoreload 21264 4680 C:\Users\PC\Desktop\central_news\newsApp\templatetags\__init__.py changed, reloading.
+INFO 2025-07-21 00:21:32,720 autoreload 16400 20048 Watching for file changes with StatReloader
+ERROR 2025-07-21 00:26:19,103 log 16400 13744 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 1035, in find_library
+    return parser.libraries[name]
+           ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'ad_tags'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 60, in home
+    return render(request, 'home.html', context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+           ^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+               ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 1097, in load
+    lib = find_library(parser, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\template\defaulttags.py", line 1037, in find_library
+    raise TemplateSyntaxError(
+django.template.exceptions.TemplateSyntaxError: 'ad_tags' is not a registered tag library. Must be one of:
+account
+admin_list
+admin_modify
+admin_urls
+allauth
+cache
+crispy_forms_field
+crispy_forms_filters
+crispy_forms_tags
+crispy_forms_utils
+debugger_tags
+getattributes
+highlighting
+i18n
+indent_text
+l10n
+log
+rest_framework
+simple_history_compat
+socialaccount
+static
+syntax_color
+tz
+video_filters
+widont
+INFO 2025-07-21 00:28:06,258 autoreload 5068 22472 Watching for file changes with StatReloader
+ERROR 2025-07-21 00:29:24,915 log 5068 16268 Internal Server Error: /ad-analytics/
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\venv312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\central_news\newsApp\views.py", line 877, in ad_analytics
+    total=models.Sum('impressions')
+          ^^^^^^^^^^
+AttributeError: module 'newsApp.models' has no attribute 'Sum'
+INFO 2025-07-21 00:30:51,557 autoreload 5068 22472 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-21 00:30:57,178 autoreload 25528 17312 Watching for file changes with StatReloader
+INFO 2025-07-21 00:31:06,660 autoreload 25528 17312 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-21 00:31:09,788 autoreload 24372 22352 Watching for file changes with StatReloader
+INFO 2025-07-21 00:31:22,162 autoreload 24372 22352 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-21 00:31:26,272 autoreload 23960 11036 Watching for file changes with StatReloader
+INFO 2025-07-21 10:49:18,751 autoreload 12452 19352 Watching for file changes with StatReloader
+WARNING 2025-07-21 10:50:08,128 log 12452 16504 Not Found: /favicon.ico
+INFO 2025-07-21 12:16:20,749 autoreload 12452 19352 C:\Users\PC\Desktop\central_news\newsApp\forms.py changed, reloading.
+INFO 2025-07-21 12:16:23,260 autoreload 13792 23252 Watching for file changes with StatReloader
+WARNING 2025-07-21 12:22:55,317 log 13792 23184 Not Found: /.well-known/appspecific/com.chrome.devtools.json
+INFO 2025-07-21 13:01:40,829 autoreload 13792 23252 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-21 13:01:46,877 autoreload 6976 8172 Watching for file changes with StatReloader
+INFO 2025-07-24 01:08:03,292 autoreload 13588 18428 Watching for file changes with StatReloader
+WARNING 2025-07-24 01:08:11,752 log 13588 16972 Not Found: /favicon.ico
+INFO 2025-07-28 22:41:42,039 autoreload 21684 15032 Watching for file changes with StatReloader
+WARNING 2025-07-28 22:41:56,546 log 21684 15692 Not Found: /favicon.ico
+INFO 2025-07-29 12:30:36,841 autoreload 2052 6804 Watching for file changes with StatReloader
+WARNING 2025-07-29 12:31:15,828 log 2052 10752 Not Found: /favicon.ico
+INFO 2025-07-29 12:32:03,767 autoreload 2052 6804 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-29 12:32:15,080 autoreload 3876 9256 Watching for file changes with StatReloader
+INFO 2025-07-29 12:32:37,321 autoreload 3876 9256 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-07-29 12:32:40,140 autoreload 13348 7684 Watching for file changes with StatReloader
+INFO 2025-08-25 12:03:53,651 autoreload 7036 18844 Watching for file changes with StatReloader
+WARNING 2025-08-25 12:04:31,018 log 7036 21588 Not Found: /favicon.ico
+INFO 2025-08-25 12:21:20,782 autoreload 7036 18844 C:\Users\PC\Desktop\central_news\newsApp\views.py changed, reloading.
+INFO 2025-08-25 12:21:24,552 autoreload 13008 18948 Watching for file changes with StatReloader
+INFO 2025-08-25 12:28:42,700 autoreload 13008 18948 C:\Users\PC\Desktop\central_news\newsApp\models.py changed, reloading.
+INFO 2025-08-25 12:28:45,102 autoreload 17756 4300 Watching for file changes with StatReloader

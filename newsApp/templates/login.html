@@ -1,0 +1,309 @@
+{% extends 'layouts/base_plain.html' %}{% load static %}{% block content %}
+<div class="min-vh-100 d-flex">
+  <!-- Left Section - Background with Welcome Message -->
+  <div class="w-50 d-none d-lg-flex flex-column justify-content-between" style="background: linear-gradient(180deg, #1e3a8a 0%, #0ea5e9 100%); position: relative; overflow: hidden;">
+    <!-- Abstract Geometric Shapes -->
+    <div class="position-absolute w-100 h-100" style="opacity: 0.3;">
+      <!-- Large circles -->
+      <div class="position-absolute rounded-circle" style="width: 200px; height: 200px; background: rgba(255,255,255,0.1); top: 10%; left: 10%;"></div>
+      <div class="position-absolute rounded-circle" style="width: 150px; height: 150px; background: rgba(255,255,255,0.1); top: 60%; left: 5%;"></div>
+      <div class="position-absolute rounded-circle" style="width: 100px; height: 100px; background: rgba(255,255,255,0.1); top: 20%; right: 15%;"></div>
+      
+      <!-- Arcs -->
+      <div class="position-absolute" style="width: 300px; height: 300px; border: 3px solid rgba(255,255,255,0.1); border-radius: 50%; border-top: none; border-left: none; top: 30%; right: -50px;"></div>
+      <div class="position-absolute" style="width: 200px; height: 200px; border: 2px solid rgba(255,255,255,0.1); border-radius: 50%; border-bottom: none; border-right: none; bottom: 20%; left: 20%;"></div>
+      
+      <!-- Wavy lines -->
+      <div class="position-absolute" style="top: 40%; left: 5%; width: 80%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);"></div>
+      <div class="position-absolute" style="top: 70%; left: 10%; width: 60%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);"></div>
+      
+      <!-- Chevron patterns -->
+      <div class="position-absolute" style="top: 15%; right: 20%;">
+        <div class="d-flex flex-column gap-1">
+          <div style="width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 12px solid rgba(255,255,255,0.1);"></div>
+          <div style="width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 12px solid rgba(255,255,255,0.1);"></div>
+          <div style="width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 12px solid rgba(255,255,255,0.1);"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Logo and Welcome Content -->
+    <div class="p-5 text-white position-relative" style="z-index: 2;">
+      <!-- Logo -->
+      <div class="d-flex align-items-center mb-5">
+        <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+          <div class="bg-primary rounded-circle" style="width: 8px; height: 8px;"></div>
+        </div>
+        <span class="text-white fw-bold" style="font-size: 1.1rem;">CENTRAL UNIVERSITY</span>
+      </div>
+      
+      <!-- Welcome Message -->
+      <div class="mt-5">
+        <h1 class="display-4 fw-bold text-white mb-3">Hello, welcome!</h1>
+        <p class="text-white-50" style="font-size: 1.1rem; line-height: 1.6;">
+          Welcome to Central University Sierra Leone. Sign in to access your account and stay connected with the latest university news and updates.
+        </p>
+      </div>
+    </div>
+    
+    <!-- Bottom spacing -->
+    <div class="p-5"></div>
+  </div>
+  
+  <!-- Right Section - Login Form -->
+  <div class="w-100 w-lg-50 d-flex align-items-center justify-content-center p-4" style="background: #ffffff;">
+    <div class="card border-0 shadow-lg rounded-4" style="max-width: 450px; width: 100%;">
+      <div class="card-body p-5">
+        <!-- Form Header -->
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-dark mb-2">Login </h2>
+          <p class="text-muted mb-0">Access your Central University account</p>
+        </div>
+
+        <!-- Error Messages -->
+        <div id="login-error" class="mb-4"></div>
+
+        <!-- Login Form -->
+        <form id="login-user" class="needs-validation" novalidate>
+          {% csrf_token %}
+          
+          <!-- Email Field -->
+          <div class="mb-4">
+            <label for="username" class="form-label fw-semibold text-dark mb-2">Username</label>
+            <input type="text" class="form-control" name="username" id="username" 
+                   placeholder="Enter your username" required autofocus>
+            <div class="invalid-feedback">Please enter your username.</div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold text-dark mb-2">Password</label>
+            <input type="password" class="form-control" name="password" id="password" 
+                   placeholder="Enter your password" required>
+            <div class="invalid-feedback">Please enter your password.</div>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember-me">
+              <label class="form-check-label text-muted" for="remember-me">
+                Remember me
+              </label>
+            </div>
+            <a href="#" class="text-primary text-decoration-none fw-semibold">Forgot password?</a>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex gap-5 mb-4" style="gap: 2rem !important;">
+            <button class="btn btn-primary fw-semibold" type="submit" id="login-btn" style="padding: 0.75rem 2rem;">
+              <span id="login-btn-text">Login</span>
+              <span id="login-btn-spinner" class="spinner-border spinner-border-sm d-none"></span>
+            </button>
+            <a href="{% url 'register' %}" class="btn btn-outline-primary fw-semibold" style="padding: 0.75rem 2rem;">Sign up</a>
+          </div>
+
+          <!-- Social Media Links -->
+          <div class="text-center">
+            <p class="text-muted mb-3 fw-bold" style="font-size: 0.9rem;">FOLLOW</p>
+            <div class="d-flex justify-content-center gap-4">
+              <a href="#" class="text-dark text-decoration-none p-2 rounded-circle social-icon" style="background: #f8f9fa; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa fa-facebook-f" style="font-size: 1.1rem;"></i>
+              </a>
+              <a href="#" class="text-dark text-decoration-none p-2 rounded-circle social-icon" style="background: #f8f9fa; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa fa-twitter" style="font-size: 1.1rem;"></i>
+              </a>
+              <a href="#" class="text-dark text-decoration-none p-2 rounded-circle social-icon" style="background: #f8f9fa; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa fa-instagram" style="font-size: 1.1rem;"></i>
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+  .form-control {
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+  
+  .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+  }
+  
+  .form-control.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+  }
+  
+  .btn-primary {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    transition: all 0.3s ease;
+    font-weight: 600;
+  }
+  
+  .btn-primary:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    transform: translateY(-1px);
+  }
+  
+  .btn-outline-primary {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    transition: all 0.3s ease;
+    font-weight: 600;
+  }
+  
+  .btn-outline-primary:hover {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+    transform: translateY(-1px);
+  }
+  
+  .card {
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-2px);
+  }
+  
+  .social-icon {
+    transition: all 0.3s ease;
+  }
+  
+  .social-icon:hover {
+    background: #3b82f6 !important;
+    color: white !important;
+    transform: translateY(-2px);
+  }
+  
+  @media (max-width: 991.98px) {
+    .w-50 {
+      width: 100% !important;
+    }
+  }
+</style>
+{% endblock content %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.js"></script>
+<script>
+  // Form validation
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('login-user');
+    const inputs = form.querySelectorAll('input[required]');
+    
+    inputs.forEach(input => {
+      input.addEventListener('blur', function() {
+        if (!this.value) {
+          this.classList.add('is-invalid');
+        } else {
+          this.classList.remove('is-invalid');
+          this.classList.add('is-valid');
+        }
+      });
+    });
+  });
+
+  // AJAX login with enhanced feedback
+  $(function() {
+    $('#login-user').submit(function(e) {
+      e.preventDefault();
+      
+      // Clear previous errors
+      $('#login-error').html('');
+      $('.is-invalid').removeClass('is-invalid');
+      
+      // Show loading state
+      const btn = $('#login-btn');
+      const btnText = $('#login-btn-text');
+      const btnSpinner = $('#login-btn-spinner');
+      
+      btn.prop('disabled', true);
+      btnText.addClass('d-none');
+      btnSpinner.removeClass('d-none');
+      
+      // Get form data
+      const formData = {
+        username: $('#username').val().trim(),
+        password: $('#password').val().trim(),
+        csrfmiddlewaretoken: $('[name=csrfmiddlewaretoken]').val()
+      };
+      
+      // Validate form data
+      if (!formData.username || !formData.password) {
+        $('#login-error').html(`
+          <div class="alert alert-danger border-0 shadow-sm">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Please enter both username and password.
+          </div>
+        `);
+        resetButton();
+        return;
+      }
+      
+      $.ajax({
+        url: "{% url 'login' %}",
+        data: formData,
+        method: 'POST',
+        dataType: 'json',
+        error: function(xhr, status, error) {
+          console.log('AJAX Error:', xhr.responseText);
+          $('#login-error').html(`
+            <div class="alert alert-danger border-0 shadow-sm">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              An error occurred. Please try again.
+            </div>
+          `);
+          resetButton();
+        },
+        success: function(resp) {
+          console.log('Login Response:', resp);
+          if (resp && resp.status === 'success') {
+            // Show success message before redirect
+            $('#login-error').html(`
+              <div class="alert alert-success border-0 shadow-sm">
+                <i class="bi bi-check-circle me-2"></i>
+                Login successful! Redirecting...
+              </div>
+            `);
+            setTimeout(() => {
+              if (resp.redirect_url) {
+                window.location.href = resp.redirect_url;
+              } else {
+                window.location.href = "{% url 'home-page' %}";
+              }
+            }, 1000);
+          } else {
+            var msg = resp.msg || 'Invalid username or password.';
+            $('#login-error').html(`
+              <div class="alert alert-danger border-0 shadow-sm">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                ${msg}
+              </div>
+            `);
+            resetButton();
+          }
+        }
+      });
+      
+      function resetButton() {
+        btn.prop('disabled', false);
+        btnText.removeClass('d-none');
+        btnSpinner.addClass('d-none');
+      }
+    });
+  });
+</script>
+{% endblock javascripts %}

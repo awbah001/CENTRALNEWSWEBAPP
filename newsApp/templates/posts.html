@@ -1,0 +1,124 @@
+{% extends 'layouts/base.html' %}{% load static %} {% block content %}
+<div class="news-area section-padding-100-70">
+    <div class="container">
+        <h3 class="text-center"><b>All Posts</b></h3>
+        <center>
+            <hr class="w-25">
+        </center>
+        <div class="row mt-5">
+            <div class="col-12 col-md-8 col-lg-9">
+                <div id="post-list">
+                    {% for post in posts %}
+                    <!-- Single News Area -->
+                    <div class="single-blog-post d-flex flex-wrap style-5 mb-30">
+                        <!-- Blog Thumbnail -->
+                        <div class="blog-thumbnail">
+                            {% if post.slug %}
+                            <a href="{% url 'view-post' post.pk post.slug %}">
+                                {% if post.banner_type == 'image' and post.banner_path %}
+                                    <img src="{{post.banner_path.url}}" alt="{{post.title}}">
+                                {% elif post.banner_type == 'video' and post.banner_video %}
+                                    <video width="100%" height="auto" muted autoplay loop style="object-fit: cover;">
+                                        <source src="{{post.banner_video.url}}" type="video/mp4">
+                                    </video>
+                                {% endif %}
+                            </a>
+                            {% else %}
+                                {% if post.banner_type == 'image' and post.banner_path %}
+                                    <img src="{{post.banner_path.url}}" alt="{{post.title}}">
+                                {% elif post.banner_type == 'video' and post.banner_video %}
+                                    <video width="100%" height="auto" muted autoplay loop style="object-fit: cover;">
+                                        <source src="{{post.banner_video.url}}" type="video/mp4">
+                                    </video>
+                                {% endif %}
+                            {% endif %}
+                            {% if post.has_video %}
+                            <div class="video-indicator">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Blog Content -->
+                        <div class="blog-content">
+                            <span class="post-date">{{post.date_created|date:'M d, Y'}}...</span>
+                            {% if post.slug %}
+                                <a href="{% url 'view-post' post.pk post.slug %}" class="post-title">{{post.title}}</a>
+                            {% else %}
+                                <span class="post-title">{{post.title}}</span>
+                            {% endif %}
+                            <a href="#" class="post-author">By {{post.user.username}}</a>
+                            <p>{{post.short_description|truncatechars:100}}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="sidebar-area">
+
+                    <!-- Add Widget -->
+                    <div class="single-widget-area add-widget mb-30">
+                        <a href="#">
+                            <img src="{% static 'img/bg-img/sierajus.jpeg' %}" alt="">
+                        </a>
+                    </div> 
+
+                    <!-- Latest News Widget -->
+                    <div class="single-widget-area news-widget mb-30">
+                        <h4>Latest News</h4>
+
+                        {% for lpost in latest %}
+                        <!-- Single News Area -->
+                        <div class="single-blog-post d-flex style-4 mb-30">
+                            <!-- Blog Thumbnail -->
+                            <div class="blog-thumbnail">
+                                {% if lpost.slug %}
+                                <a href="{% url 'view-post' lpost.pk lpost.slug %}">
+                                    {% if lpost.banner_type == 'image' and lpost.banner_path %}
+                                        <img src="{{lpost.banner_path.url}}" alt="{{lpost.title}}">
+                                    {% elif lpost.banner_type == 'video' and lpost.banner_video %}
+                                        <video width="100%" height="auto" muted autoplay loop style="object-fit: cover;">
+                                            <source src="{{lpost.banner_video.url}}" type="video/mp4">
+                                        </video>
+                                    {% endif %}
+                                </a>
+                                {% else %}
+                                    {% if lpost.banner_type == 'image' and lpost.banner_path %}
+                                        <img src="{{lpost.banner_path.url}}" alt="{{lpost.title}}">
+                                    {% elif lpost.banner_type == 'video' and lpost.banner_video %}
+                                        <video width="100%" height="auto" muted autoplay loop style="object-fit: cover;">
+                                            <source src="{{lpost.banner_video.url}}" type="video/mp4">
+                                        </video>
+                                    {% endif %}
+                                {% endif %}
+                                {% if lpost.has_video %}
+                                <div class="video-indicator">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Blog Content -->
+                            <div class="blog-content">
+                                <span class="post-date">{{lpost.date_created|date:"M d, Y"}}</span>
+                                {% if lpost.slug %}
+                                    <a href="{% url 'view-post' lpost.pk lpost.slug %}" class="post-title">{{lpost.title}}</a>
+                                {% else %}
+                                    <span class="post-title">{{lpost.title}}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<hr> {% endblock content %}

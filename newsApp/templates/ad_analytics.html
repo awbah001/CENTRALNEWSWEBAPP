@@ -1,0 +1,320 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-gray-800">Ad Analytics Dashboard</h1>
+                    <p class="text-muted">Track advertisement performance and insights</p>
+                </div>
+                <div>
+                    <a href="{% url 'admin-dashboard' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left"></i> Back to Dashboard
+                    </a>
+                    <a href="/admin/newsApp/advertisement/" class="btn btn-primary" target="_blank">
+                        <i class="bi bi-gear"></i> Manage Ads
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Ads</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_ads }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-megaphone-fill fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Active Ads</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ active_ads }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-play-circle-fill fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Total Impressions</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_impressions|floatformat:0 }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-eye-fill fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Overall CTR</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ overall_ctr }}%</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-graph-up fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Performing Ads -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Top Performing Ads</h6>
+                </div>
+                <div class="card-body">
+                    {% if top_ads %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Ad Title</th>
+                                        <th>Type</th>
+                                        <th>Position</th>
+                                        <th>Impressions</th>
+                                        <th>Clicks</th>
+                                        <th>CTR</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for ad in top_ads %}
+                                    <tr>
+                                        <td>{{ ad.title }}</td>
+                                        <td>{{ ad.get_ad_type_display }}</td>
+                                        <td>{{ ad.get_position_display }}</td>
+                                        <td>{{ ad.impressions }}</td>
+                                        <td>{{ ad.clicks }}</td>
+                                        <td>{{ ad.get_click_through_rate }}%</td>
+                                        <td>
+                                            {% if ad.status == 'active' %}
+                                                <span class="badge badge-success">Active</span>
+                                            {% elif ad.status == 'inactive' %}
+                                                <span class="badge badge-secondary">Inactive</span>
+                                            {% else %}
+                                                <span class="badge badge-warning">{{ ad.get_status_display }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No ads with impressions found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row mb-4">
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Recent Clicks</h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_clicks %}
+                        <div class="list-group list-group-flush">
+                            {% for click in recent_clicks %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ click.advertisement.title }}</strong>
+                                    <br>
+                                    <small class="text-muted">
+                                        {% if click.user %}
+                                            {{ click.user.username }}
+                                        {% else %}
+                                            Anonymous
+                                        {% endif %}
+                                        • {{ click.timestamp|date:"M d, Y H:i" }}
+                                    </small>
+                                </div>
+                                <span class="badge badge-primary badge-pill">Click</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No recent clicks found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Recent Impressions</h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_impressions %}
+                        <div class="list-group list-group-flush">
+                            {% for impression in recent_impressions %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ impression.advertisement.title }}</strong>
+                                    <br>
+                                    <small class="text-muted">
+                                        {% if impression.user %}
+                                            {{ impression.user.username }}
+                                        {% else %}
+                                            Anonymous
+                                        {% endif %}
+                                        • {{ impression.timestamp|date:"M d, Y H:i" }}
+                                    </small>
+                                </div>
+                                <span class="badge badge-info badge-pill">View</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No recent impressions found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Statistics Chart -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Daily Performance (Last 30 Days)</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="dailyChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('dailyChart').getContext('2d');
+    
+    const dailyClicks = {{ daily_clicks|safe }};
+    const dailyImpressions = {{ daily_impressions|safe }};
+    
+    // Prepare data for chart
+    const labels = [];
+    const clicksData = [];
+    const impressionsData = [];
+    
+    // Create date range for last 30 days
+    const dates = [];
+    for (let i = 29; i >= 0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        dates.push(date.toISOString().split('T')[0]);
+    }
+    
+    // Map data to dates
+    dates.forEach(date => {
+        labels.push(new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+        
+        const clickEntry = dailyClicks.find(item => item.day === date);
+        clicksData.push(clickEntry ? clickEntry.count : 0);
+        
+        const impressionEntry = dailyImpressions.find(item => item.day === date);
+        impressionsData.push(impressionEntry ? impressionEntry.count : 0);
+    });
+    
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Clicks',
+                data: clicksData,
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                tension: 0.1
+            }, {
+                label: 'Impressions',
+                data: impressionsData,
+                borderColor: 'rgb(255, 99, 132)',
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+});
+</script>
+
+<!-- Custom Styles -->
+<style>
+.ad-analytics-card {
+    transition: transform 0.2s;
+}
+
+.ad-analytics-card:hover {
+    transform: translateY(-2px);
+}
+
+.list-group-item {
+    border-left: none;
+    border-right: none;
+}
+
+.list-group-item:first-child {
+    border-top: none;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+</style>
+{% endblock %} 

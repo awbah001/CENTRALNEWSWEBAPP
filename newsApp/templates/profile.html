@@ -1,0 +1,319 @@
+{% extends 'layouts/base.html' %} {% load static %}{% block content%}
+<div class="container mb-5 pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-11 col-xl-10 col-md-12 col-sm-12 col-xs-12">
+            <!-- Enhanced Profile Card -->
+            <div class="card shadow-lg rounded-3 border-0 overflow-hidden">
+                <!-- Profile Header with Background -->
+                <div class="position-relative" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 220px;">
+                    <div class="position-absolute top-0 end-0 p-3">
+                        <a href="{% url 'update-profile' %}" class="btn btn-light btn-sm rounded-pill">
+                            <i class="bi bi-pencil-square me-1"></i>Edit Profile
+                        </a>
+                    </div>
+                    <div class="position-absolute bottom-0 start-0 p-4">
+                        <div class="d-flex align-items-end">
+                            <div class="position-relative me-4">
+                                <img src="{% if user.profile.profile_image %}{{ user.profile.profile_image.url }}{% else %}{% static 'img/user.png' %}{% endif %}" 
+                                     alt="Profile Image" class="rounded-circle shadow-lg border-4 border-white" 
+                                     style="width: 110px; height: 110px; object-fit: cover;">
+                                <div class="position-absolute bottom-0 end-0">
+                                    <div class="bg-success rounded-circle p-1 border border-white">
+                                        <i class="bi bi-check-circle-fill text-white" style="font-size: 1.3rem;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-white mb-3">
+                                <h3 class="mb-1 fw-bold">{{ user_profile.get_full_name }}</h3>
+                                <p class="mb-1 opacity-75">@{{ user.username }}</p>
+                                {% if user_profile.location %}
+                                    <p class="mb-0 opacity-75">
+                                        <i class="bi bi-geo-alt me-1"></i>{{ user_profile.location }}
+                                    </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="card-body p-0">
+                    <!-- Bio Section - Full Width -->
+                    {% if user_profile.bio %}
+                        <div class="p-4 border-bottom">
+                            <h6 class="text-muted mb-3 fw-bold text-uppercase">
+                                <i class="bi bi-chat-quote me-2"></i>About Me
+                            </h6>
+                            <div class="bg-light rounded-3 p-3 border-start border-4 border-primary">
+                                <p class="mb-0 fst-italic">{{ user_profile.bio }}</p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Main Content Area -->
+                    <div class="row g-0">
+                        <!-- Left Column - Personal Information -->
+                        <div class="col-lg-8 p-4">
+                            <!-- Personal Information -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3 fw-bold text-uppercase">
+                                    <i class="bi bi-person me-2"></i>Personal Information
+                                </h6>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="bg-light rounded-3 p-3">
+                                            <div class="mb-2">
+                                                <label class="text-muted small fw-bold text-uppercase">Full Name</label>
+                                                <div class="fw-semibold">{{ user.first_name }} {{ user.last_name }}</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="text-muted small fw-bold text-uppercase">Email</label>
+                                                <div class="fw-semibold">{{ user.email }}</div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="text-muted small fw-bold text-uppercase">Username</label>
+                                                <div class="fw-semibold">@{{ user.username }}</div>
+                                            </div>
+                                            {% if user_profile.phone %}
+                                                <div class="mb-2">
+                                                    <label class="text-muted small fw-bold text-uppercase">Phone</label>
+                                                    <div class="fw-semibold">{{ user_profile.phone }}</div>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="bg-light rounded-3 p-3">
+                                            {% if user_profile.date_of_birth %}
+                                                <div class="mb-2">
+                                                    <label class="text-muted small fw-bold text-uppercase">Date of Birth</label>
+                                                    <div class="fw-semibold">{{ user_profile.date_of_birth|date:"M d, Y" }}</div>
+                                                </div>
+                                            {% endif %}
+                                            {% if user_profile.website %}
+                                                <div class="mb-2">
+                                                    <label class="text-muted small fw-bold text-uppercase">Website</label>
+                                                    <a href="{{ user_profile.website }}" target="_blank" class="fw-semibold text-decoration-none">
+                                                        {{ user_profile.website|truncatechars:20 }}
+                                                    </a>
+                                                </div>
+                                            {% endif %}
+                                            {% if user_profile.location %}
+                                                <div class="mb-2">
+                                                    <label class="text-muted small fw-bold text-uppercase">Location</label>
+                                                    <div class="fw-semibold">{{ user_profile.location }}</div>
+                                                </div>
+                                            {% endif %}
+                                            <div class="mb-2">
+                                                <label class="text-muted small fw-bold text-uppercase">Member Since</label>
+                                                <div class="fw-semibold">{{ user.date_joined|date:"M d, Y" }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Statistics -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3 fw-bold text-uppercase">
+                                    <i class="bi bi-graph-up me-2"></i>Activity Overview
+                                </h6>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="card border-0 bg-primary bg-opacity-10 rounded-3">
+                                            <div class="card-body text-center p-3">
+                                                <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                                    <i class="bi bi-file-text text-white fs-4"></i>
+                                                </div>
+                                                <h4 class="text-primary mb-1 fw-bold">{{ user_posts.count }}</h4>
+                                                <small class="text-muted">Posts Published</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card border-0 bg-success bg-opacity-10 rounded-3">
+                                            <div class="card-body text-center p-3">
+                                                <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                                    <i class="bi bi-chat-dots text-white fs-4"></i>
+                                                </div>
+                                                <h4 class="text-success mb-1 fw-bold">{{ user_comments.count }}</h4>
+                                                <small class="text-muted">Comments Made</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card border-0 bg-info bg-opacity-10 rounded-3">
+                                            <div class="card-body text-center p-3">
+                                                <div class="bg-info rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                                    <i class="bi bi-calendar-check text-white fs-4"></i>
+                                                </div>
+                                                <h4 class="text-info mb-1 fw-bold">{{ user.date_joined|timesince }}</h4>
+                                                <small class="text-muted">Member Duration</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Quick Actions & Stats -->
+                        <div class="col-lg-4 bg-light p-4">
+                            <!-- Quick Actions -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3 fw-bold text-uppercase">
+                                    <i class="bi bi-lightning me-2"></i>Quick Actions
+                                </h6>
+                                <div class="d-grid gap-2">
+                                    <a href="{% url 'update-profile' %}" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                                    </a>
+                                    <a href="{% url 'update-password' %}" class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-key me-2"></i>Change Password
+                                    </a>
+                                    <a href="{% url 'new-post' %}" class="btn btn-outline-success btn-sm">
+                                        <i class="bi bi-plus-circle me-2"></i>Create New Post
+                                    </a>
+                                    <a href="{% url 'list-posts' %}" class="btn btn-outline-info btn-sm">
+                                        <i class="bi bi-list-ul me-2"></i>View My Posts
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Profile Completion -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3 fw-bold text-uppercase">
+                                    <i class="bi bi-check-circle me-2"></i>Profile Completion
+                                </h6>
+                                {% if user_profile.profile_image and user_profile.bio and user_profile.phone and user_profile.website and user_profile.location and user_profile.date_of_birth %}
+                                    <div class="progress mb-2" style="height: 8px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <small class="text-muted">100% Complete</small>
+                                    <div class="mt-2">
+                                        <small class="text-success">
+                                            <i class="bi bi-check-circle-fill me-1"></i>Profile Complete!
+                                        </small>
+                                    </div>
+                                {% elif user_profile.profile_image and user_profile.bio %}
+                                    <div class="progress mb-2" style="height: 8px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <small class="text-muted">40% Complete</small>
+                                    <div class="mt-2">
+                                        <small class="text-muted">Add more details to complete your profile!</small>
+                                    </div>
+                                {% elif user_profile.profile_image or user_profile.bio %}
+                                    <div class="progress mb-2" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <small class="text-muted">20% Complete</small>
+                                    <div class="mt-2">
+                                        <small class="text-muted">Complete your profile to unlock more features!</small>
+                                    </div>
+                                {% else %}
+                                    <div class="progress mb-2" style="height: 8px;">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <small class="text-muted">0% Complete</small>
+                                    <div class="mt-2">
+                                        <small class="text-muted">Start by adding a profile picture and bio!</small>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3 fw-bold text-uppercase">
+                                    <i class="bi bi-clock-history me-2"></i>Recent Activity
+                                </h6>
+                                {% if user_posts %}
+                                    <div class="list-group list-group-flush">
+                                        {% for post in user_posts|slice:":3" %}
+                                            <div class="list-group-item border-0 px-0 py-2">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                                        <i class="bi bi-file-text text-primary"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <small class="fw-semibold d-block">{{ post.title|truncatechars:25 }}</small>
+                                                        <small class="text-muted">{{ post.date_created|timesince }} ago</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted small">No recent activity</p>
+                                {% endif %}
+                            </div>
+
+                            <!-- Account Status -->
+                            <div>
+                                <h6 class="text-muted mb-3 fw-bold text-uppercase">
+                                    <i class="bi bi-shield-check me-2"></i>Account Status
+                                </h6>
+                                <div class="d-flex align-items-center justify-content-between p-3 bg-success bg-opacity-10 rounded-3">
+                                    <div>
+                                        <div class="fw-semibold text-success">Active Account</div>
+                                        <small class="text-muted">Verified User</small>
+                                    </div>
+                                    <div class="bg-success rounded-circle p-2">
+                                        <i class="bi bi-check-circle-fill text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Footer -->
+                <div class="card-footer bg-white border-0 p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <small class="text-muted">Last updated: {{ user_profile.date_updated|date:"M d, Y H:i" }}</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'update-password' %}" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-key me-1"></i>Update Password
+                            </a>
+                            <a href="{% url 'update-profile' %}" class="btn btn-primary btn-sm">
+                                <i class="bi bi-pencil-square me-1"></i>Edit Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.progress-bar {
+    transition: width 0.6s ease;
+}
+
+.list-group-item {
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: rgba(0,0,0,0.02);
+}
+
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+</style>
+{% endblock content%}

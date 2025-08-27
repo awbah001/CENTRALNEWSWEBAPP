@@ -1,0 +1,165 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block header %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="{% static 'summernote/summernote.min.css' %}">
+<link rel="stylesheet" href="{% static 'select2/dist/css/select2.min.css' %}">
+<style>
+    .wide-card {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+        border-radius: 1rem;
+        box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    }
+    .wide-card .card-header {
+        font-size: 2rem;
+        font-weight: 600;
+        background: #2563eb;
+        color: #fff;
+        border-radius: 1rem 1rem 0 0;
+        text-align: center;
+        padding: 1.5rem 1rem 1rem 1rem;
+    }
+    .wide-card .card-body {
+        padding: 2rem 2.5rem 2rem 2.5rem;
+        background: #fff;
+    }
+    @media (max-width: 991px) {
+        .wide-card { max-width: 98vw; padding: 0; }
+        .wide-card .card-body { padding: 1.5rem 0.5rem; }
+        .wide-card .card-header { padding: 1.2rem 0.5rem 1rem 0.5rem; }
+    }
+</style>
+{% endblock header %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="row justify-content-center">
+        <div class="wide-card card border-0">
+            <div class="card-header">
+                {% if post.id %}Edit News Post{% else %}Create News Post{% endif %}
+            </div>
+            <div class="card-body">
+                <form id="post-form" enctype="multipart/form-data" method="post" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ post.id }}">
+                    <input type="hidden" name="user" value="{% if post.id %}{{ post.user.id }}{% else %}{{ user.id }}{% endif %}">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ post.title }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select class="form-control" id="category" name="category" required>
+                            {% if not post.id %}<option value="" selected disabled>Select category</option>{% endif %}
+                            {% for category in categories %}
+                                <option value="{{ category.id }}" {% if post.category.id == category.id %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="short_description" class="form-label">Short Description</label>
+                        <textarea class="form-control" id="short_description" name="short_description" rows="2" required>{{ post.short_description }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">Content</label>
+                        <textarea class="form-control" id="content" name="content" required>{{ post.content }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="banner_path" class="form-label">Banner Image</label>
+                        <input class="form-control" type="file" id="banner_path" name="banner_path">
+                        {% if post.banner_path %}
+                            <div class="mt-2"><img src="{{ post.banner_path.url }}" alt="Current Banner" class="img-thumbnail" style="max-width: 220px;"></div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="banner_video" class="form-label">Banner Video</label>
+                        <input class="form-control" type="file" id="banner_video" name="banner_video" accept="video/*">
+                        {% if post.banner_video %}
+                            <div class="mt-2">
+                                <video width="220" height="120" controls>
+                                    <source src="{{ post.banner_video.url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="banner_type" class="form-label">Banner Type</label>
+                        <select class="form-control" id="banner_type" name="banner_type">
+                            <option value="image" {% if post.banner_type == 'image' %}selected{% endif %}>Image</option>
+                            <option value="video" {% if post.banner_type == 'video' %}selected{% endif %}>Video</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="video_file" class="form-label">Video File</label>
+                        <input class="form-control" type="file" id="video_file" name="video_file" accept="video/*">
+                        {% if post.video_file %}
+                            <div class="mt-2">
+                                <video width="220" height="120" controls>
+                                    <source src="{{ post.video_file.url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="video_url" class="form-label">Video URL</label>
+                        <input type="url" class="form-control" id="video_url" name="video_url" value="{{ post.video_url }}">
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="is_video_post" name="is_video_post" {% if post.is_video_post %}checked{% endif %}>
+                        <label class="form-check-label" for="is_video_post">Is Video Post?</label>
+                    </div>
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select class="form-control" id="status" name="status">
+                            <option value="1" {% if post.status == '1' %}selected{% endif %}>Published</option>
+                            <option value="2" {% if post.status == '2' or not post.status %}selected{% endif %}>Unpublished</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="meta_keywords" class="form-label">Keywords <small class="text-muted">(comma separated)</small></label>
+                        <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" value="{{ post.meta_keywords }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="meta_description" class="form-label">Meta Description</label>
+                        <textarea class="form-control" id="meta_description" name="meta_description" rows="2">{{ post.meta_description }}</textarea>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="featured" name="featured" {% if post.featured %}checked{% endif %}>
+                        <label class="form-check-label" for="featured">Featured</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="allow_comments" name="allow_comments" {% if post.allow_comments or post.allow_comments is not defined %}checked{% endif %}>
+                        <label class="form-check-label" for="allow_comments">Allow Comments</label>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tags" class="form-label">Tags <small class="text-muted">(comma separated)</small></label>
+                        <input type="text" class="form-control" id="tags" name="tags" value="{% if post.tags.all %}{{ post.tags.all|join:', ' }}{% endif %}">
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg shadow">{% if post.id %}Update Post{% else %}Publish Post{% endif %}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'summernote/summernote.min.js' %}"></script>
+<script src="{% static 'select2/dist/js/select2.min.js' %}"></script>
+<script>
+    $(document).ready(function() {
+        $('#content').summernote({
+            height: 350
+        });
+        $('#category').select2();
+    });
+</script>
+{% endblock extra_js %}

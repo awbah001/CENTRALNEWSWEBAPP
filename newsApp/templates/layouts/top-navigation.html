@@ -1,0 +1,169 @@
+{% load static %}
+<header class="header-area">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-lg mt-1">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center mt-1" href="{% url 'home-page' %}">
+                <img src="{% static 'img/core-img/Centrl.png' %}" alt="Central University Logo" class="img-fluid" style="max-height: 60px;">
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ml-auto mb-2 mb-lg-0 align-items-center justify-content-end w-100">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home-page' %}">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    {% for category in categories %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'category-post' category.id %}">
+                            <i class="fas fa-calender me-1"></i>{{ category.name }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                    {% if not user.id %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login-page' %}">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span>Hello, {{ user.username }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-right mt-2" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="{% url 'profile-page' %}"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="{% url 'new-post' %}"><i class="fas fa-plus me-2"></i>New Post</a></li>
+                            <li><a class="dropdown-item" href="{% url 'all-posts' %}"><i class="fas fa-list me-2"></i>All Posts</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    .navbar {
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .navbar-brand img {
+        transition: transform 0.3s ease;
+    }
+    
+    .navbar-brand:hover img {
+        transform: scale(1.05);
+    }
+    
+    .nav-link {
+        padding: 0.45rem 1.2rem;
+        transition: all 0.3s ease;
+        color: #333 !important;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-weight: 500;
+        font-size: 0.9rem;
+        border-radius: 10px;
+        outline: none;
+    }
+    
+    .nav-link:hover, .nav-link:focus, .dropdown-item:hover, .dropdown-item:focus {
+        color: #0d6efd !important;
+        background: #f0f4ff !important;
+        text-decoration: none;
+    }
+    
+    .nav-link.active {
+        color: #0d6efd !important;
+        font-weight: 600;
+    }
+    
+    .user-dropdown-toggle {
+        cursor: pointer;
+        gap: 0.5rem;
+    }
+    
+    .dropdown-menu {
+        border: none;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        min-width: 200px;
+        margin-top: 0.5rem !important;
+    }
+    
+    .dropdown-item {
+        padding: 0.5rem 1.5rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 400;
+        font-size: 1.05rem;
+    }
+    
+    .dropdown-item.text-danger {
+        color: #dc3545 !important;
+    }
+    
+    .dropdown-item.text-danger:hover {
+        background: #f8d7da !important;
+        color: #a71d2a !important;
+    }
+    
+    .input-group {
+        max-width: 300px;
+    }
+    
+    .input-group .form-control {
+        border-right: none;
+        padding: 0.5rem 1rem;
+    }
+    
+    .input-group .btn {
+        border-left: none;
+        padding: 0.5rem 1rem;
+    }
+    
+    .navbar-nav {
+        gap: 0.5rem;
+    }
+    
+    @media (max-width: 991.98px) {
+        .input-group {
+            max-width: 100%;
+            margin: 1rem 0;
+        }
+        .navbar-collapse {
+            padding: 1rem 0;
+        }
+        .navbar-nav {
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            gap: 0.25rem;
+        }
+        .nav-link {
+            padding: 0.75rem 1rem;
+        }
+        .dropdown-item {
+            padding: 0.75rem 1.5rem;
+        }
+        .ms-lg-3 {
+            margin-left: 0 !important;
+        }
+    }
+</style>
